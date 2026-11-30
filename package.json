@@ -1,0 +1,25 @@
+{
+  "name": "discoteca",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/CyberAlys/projeto-integracao#readme",
+  "bugs": {
+    "url": "https://github.com/CyberAlys/projeto-integracao/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CyberAlys/projeto-integracao.git"
+  },
+  "license": "ISC",
+  "author": "J&R",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}
