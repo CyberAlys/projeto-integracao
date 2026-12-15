@@ -1,13 +1,13 @@
 import mysql from "mysql2"
 
-const LIGACAO = mysql.createConnection({
-
-    host:"localhost",
-    user:"root",
-    password:"",
-    database:"discoteca",
-    port:3306
+const LIGACAO = mysql.createPool({
+    host: process.env.DB_HOST ?? "localhost",
+    user: process.env.DB_USER ?? "root",
+    password: process.env.DB_PASSWORD ?? "",
+    database: process.env.DB_NAME ?? "discoteca",
+    port: Number(process.env.DB_PORT ?? 3306),
+    waitForConnections: true,
+    connectionLimit: 10
 })
 
-LIGACAO.connect()
 export default LIGACAO

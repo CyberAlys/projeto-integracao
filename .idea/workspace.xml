@@ -4,15 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4fbc2c3d-88ed-4fab-acb4-9cadaa67481f" name="Changes" comment="index.js and other">
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/configMySql.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/operacoesEventos.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/404.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/index.html" afterDir="false" />
+    <list default="true" id="4fbc2c3d-88ed-4fab-acb4-9cadaa67481f" name="Changes" comment="Trabalho na aula :D">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/configMySql.js" beforeDir="false" afterPath="$PROJECT_DIR$/configMySql.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/database.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql/database.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,61 +53,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.9570434383454362E-161" />
-      <entry key="S2" value="1.1974141345017348E-40" />
-      <entry key="S5" value="2.2753947806464257E-16" />
-      <entry key="S10" value="3.25672503357507E-8" />
-      <entry key="S30" value="0.013671439440831058" />
-      <entry key="S60" value="0.5188999781968707" />
-      <entry key="M2" value="4.507551424498877" />
-      <entry key="M5" value="23.99054607293836" />
-      <entry key="M10" value="52.99112532971695" />
-      <entry key="M15" value="75.38035274052054" />
-      <entry key="M30" value="122.73245938911984" />
-      <entry key="H1" value="176.29815940042667" />
-      <entry key="H2" value="222.7626220889328" />
-      <entry key="H4" value="254.70896274196352" />
-      <entry key="D1" value="287.5979971365426" />
-      <entry key="W1" value="293.92411919116796" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000002961567" />
-      <entry key="S30" value="1.0007000284036562" />
-      <entry key="S60" value="1.0323877701188742" />
-      <entry key="M2" value="1.3010420308590211" />
-      <entry key="M5" value="3.0691049434346396" />
-      <entry key="M10" value="6.389660351738377" />
-      <entry key="M15" value="9.192038522862052" />
-      <entry key="M30" value="16.429445149737916" />
-      <entry key="H1" value="27.67704813003052" />
-      <entry key="H2" value="39.625745457943616" />
-      <entry key="H4" value="48.724598274816614" />
-      <entry key="D1" value="58.686039631940424" />
-      <entry key="W1" value="60.66213920277078" />
+      <entry key="S5" value="1.000000000000874" />
+      <entry key="S10" value="1.0000031489130043" />
+      <entry key="S30" value="1.0840253161638032" />
+      <entry key="S60" value="2.278712221568692" />
+      <entry key="M2" value="8.665663328099713" />
+      <entry key="M5" value="36.12686148710202" />
+      <entry key="M10" value="74.79296931757398" />
+      <entry key="M15" value="105.36476193037225" />
+      <entry key="M30" value="170.15142520705416" />
+      <entry key="H1" value="242.78493456659965" />
+      <entry key="H2" value="306.48834251477695" />
+      <entry key="H4" value="350.98124347285324" />
+      <entry key="D1" value="397.44816938819844" />
+      <entry key="W1" value="406.4641484654036" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.951921726171655E-174" />
+      <entry key="S5" value="4.7633172591284605E-70" />
+      <entry key="S10" value="2.1825025227820125E-35" />
+      <entry key="S30" value="2.7965472631122117E-12" />
+      <entry key="S60" value="1.7258457478631218E-6" />
+      <entry key="M2" value="0.0016821738977625166" />
+      <entry key="M5" value="0.214606842020163" />
+      <entry key="M10" value="1.6896380691111534" />
+      <entry key="M15" value="3.786945986709181" />
+      <entry key="M30" value="10.545363010131778" />
+      <entry key="H1" value="22.173746988320847" />
+      <entry key="H2" value="35.468033078902245" />
+      <entry key="H4" value="46.09757682971673" />
+      <entry key="D1" value="58.146436948723306" />
+      <entry key="W1" value="60.58214163838458" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.3778215932022085E-5" />
-      <entry key="MS500" value="0.11891478454147489" />
-      <entry key="S2" value="0.5872309856068267" />
-      <entry key="S5" value="0.8082088195061722" />
-      <entry key="S10" value="0.899004378882995" />
-      <entry key="S30" value="0.9790454955230946" />
-      <entry key="S60" value="1.5259232054591787" />
-      <entry key="M2" value="5.768314821295848" />
-      <entry key="M5" value="26.997802213440785" />
-      <entry key="M10" value="59.32328515964682" />
-      <entry key="M15" value="84.52232391967935" />
-      <entry key="M30" value="139.12425567176234" />
-      <entry key="H1" value="203.94770913610046" />
-      <entry key="H2" value="262.370191016423" />
-      <entry key="H4" value="303.42280776880636" />
-      <entry key="D1" value="346.28194230275255" />
-      <entry key="W1" value="354.58595063563973" />
+      <entry key="MS100" value="0.6155722066724582" />
+      <entry key="MS500" value="0.9075191553171609" />
+      <entry key="S2" value="0.9760317607762247" />
+      <entry key="S5" value="0.9903428719338965" />
+      <entry key="S10" value="0.9951628669034196" />
+      <entry key="S30" value="1.0823751173234144" />
+      <entry key="S60" value="2.2776450041073097" />
+      <entry key="M2" value="8.666045393130867" />
+      <entry key="M5" value="36.33506676184216" />
+      <entry key="M10" value="76.46534750942506" />
+      <entry key="M15" value="109.12932703758626" />
+      <entry key="M30" value="180.67149019829674" />
+      <entry key="H1" value="264.93600526620446" />
+      <entry key="H2" value="341.93976129286347" />
+      <entry key="H4" value="397.0684685204485" />
+      <entry key="D1" value="455.5925005737127" />
+      <entry key="W1" value="467.0459783653628" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,37 +119,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
-    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
-    "WebServerToolWindowPanel.toolwindow.show.date": "false",
-    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
-    "WebServerToolWindowPanel.toolwindow.show.size": "false",
-    "git-widget-placeholder": "master",
-    "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "/home/alys/Documents/ipsantarem/integração de sistemas/projeto",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "reference.settings.deploy.options",
-    "ts.external.directory.path": "/usr/lib/node_modules/typescript/lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
+    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/alys/Documents/ipsantarem/integração de sistemas/projeto&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.deploy.options&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/usr/lib/node_modules/typescript/lib&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/sql" />
@@ -160,7 +158,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-WS-263.8311.213" />
       </set>
     </attachedChunks>
   </component>
@@ -174,7 +172,11 @@
       <workItem from="1795537393639" duration="4973000" />
       <workItem from="1795615453651" duration="36000" />
       <workItem from="1795738560629" duration="873000" />
-      <workItem from="1796050066584" duration="7594000" />
+      <workItem from="1796050066584" duration="7780000" />
+      <workItem from="1797264009181" duration="3013000" />
+      <workItem from="1797339378418" duration="60000" />
+      <workItem from="1797339483154" duration="36000" />
+      <workItem from="1797343907859" duration="2256000" />
     </task>
     <task id="LOCAL-00001" summary="first commit (sql)">
       <option name="closed" value="true" />
@@ -184,11 +186,22 @@
       <option name="project" value="LOCAL" />
       <updated>1795542100176</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Trabalho na aula :D">
+      <option name="closed" value="true" />
+      <created>1796057843515</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796057843515</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="RECENT_FILTERS">
@@ -230,6 +243,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="first commit (sql)" />
-    <option name="LAST_COMMIT_MESSAGE" value="first commit (sql)" />
+    <MESSAGE value="Trabalho na aula :D" />
+    <option name="LAST_COMMIT_MESSAGE" value="Trabalho na aula :D" />
   </component>
 </project>
