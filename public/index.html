@@ -1,10 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eventos da Discoteca</title>
 </head>
 <body>
-<h1>Hello World</h1>
+<main>
+    <h1>Eventos da Discoteca</h1>
+    <p id="login-status" aria-live="polite">A verificar sessão...</p>
+    <a id="google-login" href="/auth/google">Iniciar sessão com Google</a>
+    <button id="logout" type="button" hidden>Terminar sessão</button>
+</main>
+<script>
+    const status = document.getElementById("login-status")
+    const login = document.getElementById("google-login")
+    const logout = document.getElementById("logout")
+
+    fetch("/auth/me")
+        .then(async response => ({ response, body: await response.json() }))
+        .then(({ response, body }) => {
+            if (response.ok) {
+                status.textContent = `Sessão iniciada como ${body.user.name} (${body.user.role}).`
+                login.hidden = true
+                logout.hidden = false
+            } else if (response.status === 503) {
+                status.textContent = "O login Google ainda não está configurado."
+                login.hidden = true
+            } else {
+                status.textContent = new URLSearchParams(location.search).get("auth") === "cancelled"
+                    ? "O início de sessão foi cancelado."
+                    : "Não tem sessão iniciada."
+            }
+        })
+        .catch(() => {
+            status.textContent = "Não foi possível verificar a sessão."
+        })
+
+    logout.addEventListener("click", async () => {
+        const response = await fetch("/auth/logout", { method: "POST" })
+        if (response.ok) location.reload()
+        else status.textContent = "Não foi possível terminar a sessão."
+    })
+</script>
 </body>
 </html>

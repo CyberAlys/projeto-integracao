@@ -22,10 +22,11 @@ create table user
 (
     id_user   int auto_increment
         primary key,
-    id_google text                 null,
+    id_google varchar(255)         null,
     email     text                 not null,
     name      text                 not null,
-    role      enum ('adm', 'user') not null
+    role      enum ('adm', 'user') not null,
+    constraint user_id_google_unique unique (id_google)
 );
 
 create table notification
@@ -37,4 +38,13 @@ create table notification
         foreign key (id_event) references event (id_event),
     constraint notification_user_id_user_fk
         foreign key (id_user) references user (id_user)
+);
+
+create table sessions
+(
+    session_id varchar(128) character set utf8mb4 collate utf8mb4_bin not null,
+    expires    int unsigned not null,
+    data       mediumtext character set utf8mb4 collate utf8mb4_bin,
+    primary key (session_id),
+    key sessions_expires_idx (expires)
 );

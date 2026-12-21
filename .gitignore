@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules/
+# Ficheiros do macOS e do IDE (são de cada pessoa, não do projeto)
+.DS_Store
+.idea/workspace.xml
+
+# Material das aulas: só para consulta local (tem credenciais do Google)
+Documentação/materialAula/
+
+# Fotos enviadas pelos admins: ficam no servidor, não no git
+uploads/
