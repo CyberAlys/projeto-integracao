@@ -37,6 +37,26 @@ APP.get("/eventos", async (req, res) => {
     }
 })
 
+// Mostra um evento pelo id (ex.: /eventos/6)
+APP.get("/eventos/:id", async (req, res) => {
+    let id = Number(req.params.id)
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).send({ erro: "id inválido" })
+    }
+    try {
+        const OP = new OperadorEventos()
+        let evento = await OP.obterEvento(id)
+        if (evento === null) {
+            return res.status(404).send({ erro: "Evento não existe" })
+        }
+        res.send(evento)
+    }
+    catch (err) {
+        console.log(err)
+        res.status(500).send({ erro: "Erro ao obter evento" })
+    }
+})
+
 APP.get("/criarEventos", (req,res)=>{
 
 try {
