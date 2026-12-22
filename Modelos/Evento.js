@@ -1,4 +1,3 @@
-// Modelo de um evento (como o Livro.js das aulas); id é null se ainda não está na BD
 class Evento
 {
     constructor(nome, dataInicio, dataFim, estado = "scheduled", id = null)

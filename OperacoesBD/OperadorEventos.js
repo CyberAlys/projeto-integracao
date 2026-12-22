@@ -3,7 +3,6 @@ import Evento from "../Modelos/Evento.js"
 
 class OperadorEventos
 {
-    // Devolve todos os eventos da BD, do mais recente para o mais antigo
     async obterEventos()
     {
         return new Promise((resolve, reject) => {
@@ -19,7 +18,6 @@ class OperadorEventos
         })
     }
 
-    // Devolve um evento pelo id, ou null se não existir
     async obterEvento(id)
     {
         return new Promise((resolve, reject) => {

@@ -24,7 +24,6 @@ APP.use("/", xpress.static("public"))
 
 APP.use("/auth", createGoogleAuthRouter({ pool: LIGACAO }))
 
-// Lista todos os eventos (JSON)
 APP.get("/eventos", async (req, res) => {
     try {
         const OP = new OperadorEventos()
@@ -37,7 +36,6 @@ APP.get("/eventos", async (req, res) => {
     }
 })
 
-// Mostra um evento pelo id (ex.: /eventos/6)
 APP.get("/eventos/:id", async (req, res) => {
     let id = Number(req.params.id)
     if (!Number.isInteger(id) || id <= 0) {

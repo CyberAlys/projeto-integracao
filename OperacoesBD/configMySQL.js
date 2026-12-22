@@ -8,7 +8,7 @@ const LIGACAO = mysql.createPool({
     port: Number(process.env.DB_PORT ?? 3306),
     waitForConnections: true,
     connectionLimit: 10,
-    dateStrings: true // devolve as datas como texto "2026-12-31 23:00:00" em vez de objetos Date
+    dateStrings: true
 })
 
 export default LIGACAO
