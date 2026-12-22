@@ -1,4 +1,4 @@
-import LIGACAO from "./configMySql.js"
+import LIGACAO from "./OperacoesBD/configMySQL.js"
 
 class OperacoesEventos{
 

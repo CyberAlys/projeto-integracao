@@ -4,7 +4,8 @@ import caminho from "path"
 import { fileURLToPath } from "url";
 
 import OperacoesEventos from "./operacoesEventos.js"
-import LIGACAO from "./configMySql.js"
+import LIGACAO from "./OperacoesBD/configMySQL.js"
+import OperadorEventos from "./OperacoesBD/OperadorEventos.js"
 import { createGoogleAuthRouter } from "./authGoogle.js"
 let OBD = new OperacoesEventos()
 
@@ -23,6 +24,18 @@ APP.use("/", xpress.static("public"))
 
 APP.use("/auth", createGoogleAuthRouter({ pool: LIGACAO }))
 
+// Lista todos os eventos (JSON)
+APP.get("/eventos", async (req, res) => {
+    try {
+        const OP = new OperadorEventos()
+        let eventos = await OP.obterEventos()
+        res.send(eventos)
+    }
+    catch (err) {
+        console.log(err)
+        res.status(500).send({ erro: "Erro ao obter eventos" })
+    }
+})
 
 APP.get("/criarEventos", (req,res)=>{
 
