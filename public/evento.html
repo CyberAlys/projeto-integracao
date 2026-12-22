@@ -13,6 +13,10 @@
     <p id="inicio"></p>
     <p id="fim"></p>
     <p id="estado"></p>
+    <p id="accoesAdmin" hidden>
+        <button type="button" onclick="location.href = '/editar-evento.html?id=' + ID">Editar</button>
+        <button type="button" onclick="apagarEvento()">Apagar</button>
+    </p>
 </main>
 <script>
     const ESTADOS = {
@@ -29,11 +33,11 @@
         return d + "/" + mes + "/" + ano + " " + hora.slice(0, 5)
     }
 
+    const ID = new URLSearchParams(location.search).get("id")
+
     function obterEvento()
     {
-        let id = new URLSearchParams(location.search).get("id")
-
-        fetch("/eventos/" + id).then(async resp => {
+        fetch("/eventos/" + ID).then(async resp => {
             let corpo = await resp.json()
             if (!resp.ok) throw new Error(corpo.erro)
             return corpo
@@ -49,7 +53,41 @@
         })
     }
 
+    function mostrarAccoesAdmin()
+    {
+        fetch("/auth/me").then(resp => resp.ok ? resp.json() : null).then(corpo => {
+            if (corpo && corpo.user.role === "adm") {
+                document.getElementById("accoesAdmin").hidden = false
+            }
+        }).catch(() => {})
+    }
+
+    function apagarEvento()
+    {
+        if (!confirm("Apagar este evento?")) return
+
+        const HEADER = new Headers()
+        HEADER.append("Content-type", "application/json")
+        let init = {
+            method: "POST",
+            headers: HEADER,
+            body: JSON.stringify({ idEvento: ID })
+        }
+
+        fetch("/apagarEvento", init).then(async resp => {
+            let corpo = await resp.json()
+            if (resp.ok) {
+                location.href = "/eventos.html"
+                return
+            }
+            document.getElementById("mensagem").textContent = corpo.erro
+        }).catch(() => {
+            document.getElementById("mensagem").textContent = "Não foi possível ligar ao servidor."
+        })
+    }
+
     obterEvento()
+    mostrarAccoesAdmin()
 </script>
 </body>
 </html>

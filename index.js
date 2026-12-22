@@ -78,6 +78,56 @@ APP.post("/novoEvento", soAdmin, async (req, res) => {
     }
 })
 
+APP.post("/actualizarEvento", soAdmin, async (req, res) => {
+    let dados = req.body ?? {}
+    let id = Number(dados.idEvento)
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).send({ erro: "id inválido" })
+    }
+    let evento = new Evento(dados.nome, dados.dataInicio, dados.dataFim, dados.estado, id)
+    let erros = evento.validar()
+    if (erros.length > 0) {
+        return res.status(400).send({ erro: erros })
+    }
+    try {
+        const OP = new OperadorEventos()
+        let actualizado = await OP.actualizarEvento(evento)
+        if (!actualizado) {
+            return res.status(404).send({ erro: "Evento não existe" })
+        }
+        res.send(evento)
+    }
+    catch (err) {
+        console.log(err)
+        res.status(500).send({ erro: "Erro ao actualizar evento" })
+    }
+})
+
+APP.post("/apagarEvento", soAdmin, async (req, res) => {
+    let id = Number(req.body?.idEvento)
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).send({ erro: "id inválido" })
+    }
+    try {
+        const OP = new OperadorEventos()
+        if (await OP.contarFotos(id) > 0) {
+            return res.status(409).send({ erro: "O evento tem fotos. Apaga as fotos primeiro." })
+        }
+        let apagado = await OP.apagarEvento(id)
+        if (!apagado) {
+            return res.status(404).send({ erro: "Evento não existe" })
+        }
+        res.send({ apagado: id })
+    }
+    catch (err) {
+        if (err.code === "ER_ROW_IS_REFERENCED_2") {
+            return res.status(409).send({ erro: "O evento tem fotos. Apaga as fotos primeiro." })
+        }
+        console.log(err)
+        res.status(500).send({ erro: "Erro ao apagar evento" })
+    }
+})
+
 APP.use((req,res)=>{
     let p = caminho.join(__dirname,"public","404.html")
     res.status(404).sendFile(p)

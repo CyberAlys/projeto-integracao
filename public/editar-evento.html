@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar evento</title>
+</head>
+<body>
+<main>
+    <p><a id="voltar" href="/eventos.html">Voltar ao evento</a></p>
+    <h1>Editar evento</h1>
+    <p><label>Nome <input type="text" id="iNome" maxlength="200"></label></p>
+    <p><label>Início <input type="datetime-local" id="iInicio"></label></p>
+    <p><label>Fim <input type="datetime-local" id="iFim"></label></p>
+    <p>
+        <label>Estado
+            <select id="iEstado">
+                <option value="scheduled">Agendado</option>
+                <option value="ongoing">A decorrer</option>
+                <option value="post-production">Em pós-produção</option>
+                <option value="completed">Realizado</option>
+            </select>
+        </label>
+    </p>
+    <button type="button" onclick="enviarEvento()">Guardar</button>
+    <ul id="erros"></ul>
+</main>
+<script>
+    const ID = new URLSearchParams(location.search).get("id")
+
+    function paraInput(data)
+    {
+        return data.replace(" ", "T").slice(0, 16)
+    }
+
+    function preencherFormulario()
+    {
+        fetch("/eventos/" + ID).then(async resp => {
+            let corpo = await resp.json()
+            if (!resp.ok) throw new Error(corpo.erro)
+            return corpo
+        }).then(evento => {
+            document.getElementById("voltar").href = "/evento.html?id=" + ID
+            document.getElementById("iNome").value = evento.nome
+            document.getElementById("iInicio").value = paraInput(evento.dataInicio)
+            document.getElementById("iFim").value = paraInput(evento.dataFim)
+            document.getElementById("iEstado").value = evento.estado
+        }).catch(err => {
+            mostrarErros([err.message || "Não foi possível carregar o evento."])
+        })
+    }
+
+    function mostrarErros(erros)
+    {
+        let lista = document.getElementById("erros")
+        lista.replaceChildren()
+        erros.forEach(erro => {
+            let item = document.createElement("li")
+            item.textContent = erro
+            lista.appendChild(item)
+        })
+    }
+
+    function enviarEvento()
+    {
+        const HEADER = new Headers()
+        HEADER.append("Content-type", "application/json")
+
+        let evento = {
+            idEvento: ID,
+            nome: document.getElementById("iNome").value,
+            dataInicio: document.getElementById("iInicio").value,
+            dataFim: document.getElementById("iFim").value,
+            estado: document.getElementById("iEstado").value
+        }
+        let init = {
+            method: "POST",
+            headers: HEADER,
+            body: JSON.stringify(evento)
+        }
+
+        fetch("/actualizarEvento", init).then(async resp => {
+            let corpo = await resp.json()
+            if (resp.ok) {
+                location.href = "/evento.html?id=" + corpo.idEvento
+                return
+            }
+            mostrarErros([].concat(corpo.erro))
+        }).catch(() => {
+            mostrarErros(["Não foi possível ligar ao servidor."])
+        })
+    }
+
+    preencherFormulario()
+</script>
+</body>
+</html>

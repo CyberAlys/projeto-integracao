@@ -42,5 +42,41 @@ class OperadorEventos
             })
         })
     }
+
+    async actualizarEvento(evento)
+    {
+        return new Promise((resolve, reject) => {
+            const QUERY = "UPDATE event SET event_name = ?, start_date = ?, end_date = ?, estado = ? WHERE id_event = ?"
+            const VALORES = [evento.nome, evento.dataInicio, evento.dataFim, evento.estado, evento.idEvento]
+            LIGACAO.query(QUERY, VALORES, (err, result) => {
+                if (err) return reject(err)
+                return resolve(result.affectedRows > 0)
+            })
+        })
+    }
+
+    async contarFotos(id)
+    {
+        return new Promise((resolve, reject) => {
+            const QUERY = "SELECT COUNT(*) AS total FROM photo WHERE event_id = ?"
+            LIGACAO.query(QUERY, [id], (err, result) => {
+                if (err) return reject(err)
+                return resolve(result[0].total)
+            })
+        })
+    }
+
+    async apagarEvento(id)
+    {
+        return new Promise((resolve, reject) => {
+            LIGACAO.query("DELETE FROM notification WHERE id_event = ?", [id], (err) => {
+                if (err) return reject(err)
+                LIGACAO.query("DELETE FROM event WHERE id_event = ?", [id], (err, result) => {
+                    if (err) return reject(err)
+                    return resolve(result.affectedRows > 0)
+                })
+            })
+        })
+    }
 }
 export default OperadorEventos
