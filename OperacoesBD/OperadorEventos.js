@@ -30,5 +30,17 @@ class OperadorEventos
             })
         })
     }
+
+    async inserirEvento(evento)
+    {
+        return new Promise((resolve, reject) => {
+            const QUERY = "INSERT INTO event(event_name, start_date, end_date, estado) VALUES(?, ?, ?, ?)"
+            const VALORES = [evento.nome, evento.dataInicio, evento.dataFim, evento.estado]
+            LIGACAO.query(QUERY, VALORES, (err, result) => {
+                if (err) return reject(err)
+                return resolve(result.insertId)
+            })
+        })
+    }
 }
 export default OperadorEventos

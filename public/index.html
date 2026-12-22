@@ -12,11 +12,13 @@
     <a id="google-login" href="/auth/google">Iniciar sessão com Google</a>
     <button id="logout" type="button" hidden>Terminar sessão</button>
     <p><button type="button" onclick="location.href = '/eventos.html'">Ver eventos</button></p>
+    <p><button id="criarEvento" type="button" hidden onclick="location.href = '/novo-evento.html'">Criar evento</button></p>
 </main>
 <script>
     const status = document.getElementById("login-status")
     const login = document.getElementById("google-login")
     const logout = document.getElementById("logout")
+    const criarEvento = document.getElementById("criarEvento")
 
     fetch("/auth/me")
         .then(async response => ({ response, body: await response.json() }))
@@ -25,6 +27,7 @@
                 status.textContent = `Sessão iniciada como ${body.user.name} (${body.user.role}).`
                 login.hidden = true
                 logout.hidden = false
+                criarEvento.hidden = body.user.role !== "adm"
             } else if (response.status === 503) {
                 status.textContent = "O login Google ainda não está configurado."
                 login.hidden = true

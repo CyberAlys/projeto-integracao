@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar evento</title>
+</head>
+<body>
+<main>
+    <p><a href="/">Voltar ao início</a></p>
+    <h1>Criar evento</h1>
+    <p><label>Nome <input type="text" id="iNome" maxlength="200"></label></p>
+    <p><label>Início <input type="datetime-local" id="iInicio"></label></p>
+    <p><label>Fim <input type="datetime-local" id="iFim"></label></p>
+    <p>
+        <label>Estado
+            <select id="iEstado">
+                <option value="scheduled">Agendado</option>
+                <option value="ongoing">A decorrer</option>
+                <option value="post-production">Em pós-produção</option>
+                <option value="completed">Realizado</option>
+            </select>
+        </label>
+    </p>
+    <button type="button" onclick="enviarEvento()">Criar</button>
+    <ul id="erros"></ul>
+</main>
+<script>
+    function mostrarErros(erros)
+    {
+        let lista = document.getElementById("erros")
+        lista.replaceChildren()
+        erros.forEach(erro => {
+            let item = document.createElement("li")
+            item.textContent = erro
+            lista.appendChild(item)
+        })
+    }
+
+    function enviarEvento()
+    {
+        const HEADER = new Headers()
+        HEADER.append("Content-type", "application/json")
+
+        let evento = {
+            nome: document.getElementById("iNome").value,
+            dataInicio: document.getElementById("iInicio").value,
+            dataFim: document.getElementById("iFim").value,
+            estado: document.getElementById("iEstado").value
+        }
+        let init = {
+            method: "POST",
+            headers: HEADER,
+            body: JSON.stringify(evento)
+        }
+
+        fetch("/novoEvento", init).then(async resp => {
+            let corpo = await resp.json()
+            if (resp.ok) {
+                location.href = "/evento.html?id=" + corpo.idEvento
+                return
+            }
+            mostrarErros([].concat(corpo.erro))
+        }).catch(() => {
+            mostrarErros(["Não foi possível ligar ao servidor."])
+        })
+    }
+</script>
+</body>
+</html>

@@ -3,11 +3,11 @@ import xpress from 'express'
 import caminho from "path"
 import { fileURLToPath } from "url";
 
-import OperacoesEventos from "./operacoesEventos.js"
 import LIGACAO from "./OperacoesBD/configMySQL.js"
 import OperadorEventos from "./OperacoesBD/OperadorEventos.js"
+import Evento from "./Modelos/Evento.js"
 import { createGoogleAuthRouter, createSessionMiddleware } from "./authGoogle.js"
-let OBD = new OperacoesEventos()
+import { soAdmin } from "./Middleware/autenticacao.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = caminho.dirname(__filename)
@@ -60,20 +60,35 @@ APP.get("/eventos/:id", async (req, res) => {
     }
 })
 
-APP.get("/criarEventos", (req,res)=>{
-
-try {
-   // OBD.criarEvento("teste1", "1111-11-11 22:22:22", "1111-11-12 22:22:22")
-}
-catch (err){
-    console.log(err)
-}
-res.send({response:200})
+APP.post("/novoEvento", soAdmin, async (req, res) => {
+    let dados = req.body ?? {}
+    let evento = new Evento(dados.nome, dados.dataInicio, dados.dataFim, dados.estado ?? "scheduled")
+    let erros = evento.validar()
+    if (erros.length > 0) {
+        return res.status(400).send({ erro: erros })
+    }
+    try {
+        const OP = new OperadorEventos()
+        evento.idEvento = await OP.inserirEvento(evento)
+        res.status(201).send(evento)
+    }
+    catch (err) {
+        console.log(err)
+        res.status(500).send({ erro: "Erro ao criar evento" })
+    }
 })
 
 APP.use((req,res)=>{
     let p = caminho.join(__dirname,"public","404.html")
     res.status(404).sendFile(p)
+})
+
+APP.use((err, req, res, next) => {
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).send({ erro: "JSON inválido" })
+    }
+    console.log(err)
+    res.status(500).send({ erro: "Erro no servidor" })
 })
 
 APP.listen(PORTA, ()=>{
