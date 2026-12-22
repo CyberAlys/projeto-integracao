@@ -57,6 +57,28 @@ function secureStringEqual(left, right) {
     return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer)
 }
 
+export function createSessionMiddleware({ pool, env = process.env, sessionStore }) {
+    if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32) return null
+    const store = sessionStore ?? new MySQLStore({
+        clearExpired: true,
+        createDatabaseTable: false,
+        endConnectionOnClose: false
+    }, pool)
+    return session({
+        name: "discoteca.sid",
+        secret: env.SESSION_SECRET,
+        store,
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            httpOnly: true,
+            secure: env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: SESSION_MAX_AGE
+        }
+    })
+}
+
 function unavailableRouter() {
     const router = express.Router()
     const unavailable = (req, res) => res.status(503).json({ error: "google_auth_not_configured" })
@@ -71,6 +93,7 @@ export function createGoogleAuthRouter({
     pool,
     env = process.env,
     sessionStore,
+    sessionMiddleware,
     oauthClient,
     userRepository
 }) {
@@ -80,26 +103,11 @@ export function createGoogleAuthRouter({
     const clientId = env.GOOGLE_CLIENT_ID
     const callbackUrl = env.GOOGLE_CALLBACK_URL
     const client = oauthClient ?? new OAuth2Client(clientId, env.GOOGLE_CLIENT_SECRET, callbackUrl)
-    const store = sessionStore ?? new MySQLStore({
-        clearExpired: true,
-        createDatabaseTable: false,
-        endConnectionOnClose: false
-    }, pool)
     const findOrCreateGoogleUser = userRepository ?? createGoogleUserRepository(pool)
 
-    router.use(session({
-        name: "discoteca.sid",
-        secret: env.SESSION_SECRET,
-        store,
-        resave: false,
-        saveUninitialized: false,
-        cookie: {
-            httpOnly: true,
-            secure: env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: SESSION_MAX_AGE
-        }
-    }))
+    if (!sessionMiddleware) {
+        router.use(createSessionMiddleware({ pool, env, sessionStore }))
+    }
 
     router.get("/google", async (req, res) => {
         const state = randomBytes(32).toString("base64url")

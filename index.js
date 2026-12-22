@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import OperacoesEventos from "./operacoesEventos.js"
 import LIGACAO from "./OperacoesBD/configMySQL.js"
 import OperadorEventos from "./OperacoesBD/OperadorEventos.js"
-import { createGoogleAuthRouter } from "./authGoogle.js"
+import { createGoogleAuthRouter, createSessionMiddleware } from "./authGoogle.js"
 let OBD = new OperacoesEventos()
 
 const __filename = fileURLToPath(import.meta.url)
@@ -22,7 +22,12 @@ if (process.env.TRUST_PROXY === "true") {
 
 APP.use("/", xpress.static("public"))
 
-APP.use("/auth", createGoogleAuthRouter({ pool: LIGACAO }))
+const SESSAO = createSessionMiddleware({ pool: LIGACAO })
+if (SESSAO) {
+    APP.use(SESSAO)
+}
+
+APP.use("/auth", createGoogleAuthRouter({ pool: LIGACAO, sessionMiddleware: SESSAO }))
 
 APP.get("/eventos", async (req, res) => {
     try {
