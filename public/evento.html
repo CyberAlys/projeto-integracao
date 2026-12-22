@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Evento</title>
+</head>
+<body>
+<main>
+    <p><a href="/eventos.html">Voltar aos eventos</a></p>
+    <h1 id="nome">A carregar...</h1>
+    <p id="mensagem"></p>
+    <p id="inicio"></p>
+    <p id="fim"></p>
+    <p id="estado"></p>
+</main>
+<script>
+    const ESTADOS = {
+        "scheduled": "Agendado",
+        "ongoing": "A decorrer",
+        "post-production": "Em pós-produção",
+        "completed": "Realizado"
+    }
+
+    function formatarData(data)
+    {
+        let [dia, hora] = data.split(" ")
+        let [ano, mes, d] = dia.split("-")
+        return d + "/" + mes + "/" + ano + " " + hora.slice(0, 5)
+    }
+
+    function obterEvento()
+    {
+        let id = new URLSearchParams(location.search).get("id")
+
+        fetch("/eventos/" + id).then(async resp => {
+            let corpo = await resp.json()
+            if (!resp.ok) throw new Error(corpo.erro)
+            return corpo
+        }).then(evento => {
+            document.title = evento.nome
+            document.getElementById("nome").textContent = evento.nome
+            document.getElementById("inicio").textContent = "Início: " + formatarData(evento.dataInicio)
+            document.getElementById("fim").textContent = "Fim: " + formatarData(evento.dataFim)
+            document.getElementById("estado").textContent = "Estado: " + ESTADOS[evento.estado]
+        }).catch(err => {
+            document.getElementById("nome").textContent = "Evento"
+            document.getElementById("mensagem").textContent = err.message || "Não foi possível carregar o evento."
+        })
+    }
+
+    obterEvento()
+</script>
+</body>
+</html>

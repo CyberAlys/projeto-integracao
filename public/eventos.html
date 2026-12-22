@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eventos</title>
+</head>
+<body>
+<main>
+    <p><a href="/">Voltar ao início</a></p>
+    <h1>Eventos</h1>
+    <p id="mensagem">A carregar eventos...</p>
+    <ul id="listaEventos"></ul>
+</main>
+<script>
+    const ESTADOS = {
+        "scheduled": "Agendado",
+        "ongoing": "A decorrer",
+        "post-production": "Em pós-produção",
+        "completed": "Realizado"
+    }
+
+    function formatarData(data)
+    {
+        let [dia, hora] = data.split(" ")
+        let [ano, mes, d] = dia.split("-")
+        return d + "/" + mes + "/" + ano + " " + hora.slice(0, 5)
+    }
+
+    function obterEventos()
+    {
+        let mensagem = document.getElementById("mensagem")
+        let lista = document.getElementById("listaEventos")
+
+        fetch("/eventos").then(resp => {
+            if (!resp.ok) throw new Error()
+            return resp.json()
+        }).then(eventos => {
+            if (eventos.length === 0) {
+                mensagem.textContent = "Ainda não há eventos."
+                return
+            }
+            mensagem.textContent = ""
+            eventos.forEach(evento => {
+                let item = document.createElement("li")
+                let link = document.createElement("a")
+                link.href = "/evento.html?id=" + evento.idEvento
+                link.textContent = evento.nome
+                item.appendChild(link)
+                item.append(" | " + formatarData(evento.dataInicio) + " | " + ESTADOS[evento.estado])
+                lista.appendChild(item)
+            })
+        }).catch(() => {
+            mensagem.textContent = "Não foi possível carregar os eventos."
+        })
+    }
+
+    obterEventos()
+</script>
+</body>
+</html>
